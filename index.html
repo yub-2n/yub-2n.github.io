@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정유빈 · 데이터 분석 포트폴리오</title>
-<meta name="description" content="데이터로 문제를 정의하고, 숫자로 검증해서, 결정할 수 있게 전달합니다. 데이터 분석 · PM 포트폴리오.">
+<meta name="description" content="배운 방법을 실제 데이터에 적용해 효과를 확인합니다. 정유빈의 데이터 분석 · PM 포트폴리오.">
 <meta property="og:title" content="정유빈 · 데이터 분석 포트폴리오">
 <meta property="og:description" content="통계·ML·시계열·텍스트 분석 프로젝트와 대시보드">
 <meta property="og:image" content="https://yub-2n.github.io/assets/insurance.jpg">
@@ -156,8 +156,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header class="hero" id="top">
   <div class="wrap">
     <p class="eyebrow">데이터 분석 · PM 지망 · 아이펠 데이터 인텔리전스 1기</p>
-    <h1>데이터로 문제를 정의하고,<br><em>숫자로 검증해서</em> 결정할 수 있게 전달합니다.</h1>
-    <p class="lead">무엇을 결정해야 하는지에서 출발해 가설·지표·분석 순서로 내려가고, 결과는 불확실성과 함께 결론이 먼저 보이는 보고서와 대시보드로 정리합니다.</p>
+    <h1>배운 방법을 <em>실제 데이터에 적용해</em><br>효과를 확인합니다.</h1>
+    <p class="lead">결정할 사람이 무엇을 정해야 하는지부터 확인하고, 거기에 맞춰 가설과 지표를 세운 뒤 분석합니다. 결과는 결론을 맨 앞에 두고 얼마나 확실한지도 같이 적어서 보고서나 대시보드로 정리합니다.</p>
     <div class="cta">
       <a class="btn primary" href="#projects">프로젝트 보기 ↓</a>
       <a class="btn" href="https://github.com/yub-2n/ai-data-bootcamp">GitHub 저장소</a>
@@ -174,7 +174,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="projects">
   <div class="wrap">
     <h2>프로젝트</h2>
-    <p class="sec-sub">질문 하나, 핵심 숫자 하나, 그리고 그 숫자로 무엇을 하자고 했는지. 결과물은 이 페이지에서 바로 열어 볼 수 있어요.</p>
+    <p class="sec-sub">프로젝트마다 무엇이 궁금했고, 어떤 숫자가 나왔고, 그래서 무엇을 하자고 했는지 적었어요. 결과물은 이 페이지에서 바로 열어 볼 수 있어요.</p>
     <nav class="jump" aria-label="프로젝트 바로가기">
       <a href="#p-minwon">민원 분류</a><a href="#p-insurance">약관 난이도</a><a href="#p-bigcontest">빅콘테스트</a><a href="#p-timeseries">관람객 예측</a><a href="#p-seller">셀러 유치</a><a href="#p-delivery">배송 지연</a><a href="#p-discount">할인 정책</a>
     </nav>
@@ -184,9 +184,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="meta"><span>2026.12</span><span>개인 프로젝트</span><span>AI Hub 공공 민원</span></div>
         <h3>민원 분야 자동 분류와 숨은 데이터 누수</h3>
         <p class="q">시청 민원을 18개 분야로 자동 분류할 수 있을까? 그리고 공식 점수는 믿을 만할까?</p>
-        <div class="metric"><b>+15~37%p</b><span>AI Hub 공식 검증셋이 부풀린 점수(같은 민원을 바꿔 쓴 문장이 학습셋에도 있음) → 원문 단위로 다시 나눠 채점: RoBERTa Macro-F1 0.684, 민원 54%를 정확도 95.6%로 자동 분류</span></div>
-        <p class="role"><b>이어서</b> 비슷한 과거 상담을 찾아(BM25+bge-m3, Hit@5 78.3%) LLM에게 보여주면 답변 초안이 실제 공무원 답변과 핵심 단어가 더 겹침(50건 중 43건) → 분류·상담 찾기·초안을 FastAPI 데모로 묶고 Docker로 실행</p>
-        <p class="role"><b>내 역할</b> 개인 프로젝트 · 문제 정의, 실험 설계, 결과 검증 (코드 작성은 Claude Code 활용)</p>
+        <div class="metric"><b>+15~37%p</b><span>AI Hub 공식 검증셋이 부풀린 점수(같은 민원을 바꿔 쓴 문장이 학습셋에도 있었음). 원문 단위로 다시 나눠 채점하니 RoBERTa Macro-F1 0.684, 민원 53.8%를 정확도 95.6%로 자동 분류</span></div>
+        <p class="role"><b>이어서</b> BM25+bge-m3로 비슷한 과거 상담을 찾아(Hit@5 78.3%) LLM에게 같이 보여 주니, 답변 초안이 실제 공무원 답변과 핵심 단어가 더 많이 겹침(50건 중 43건). 분류, 상담 찾기, 초안 쓰기를 FastAPI 데모 하나로 묶고 Docker로 실행</p>
+        <p class="role"><b>내 역할</b> 개인 프로젝트. 문제 정의, 실험 설계, 결과 검증은 직접 하고 코드 작성은 Claude Code를 활용</p>
         <div class="chips"><span class="chip">klue/roberta 미세조정</span><span class="chip">데이터 누수 점검</span><span class="chip">TF-IDF·SVM</span><span class="chip">LLM 비교 (Qwen2.5)</span><span class="chip">RAG</span><span class="chip">FastAPI</span><span class="chip">Docker</span></div>
         <div class="links"><a href="https://github.com/yub-2n/minwon-intent">코드·README (GitHub)</a></div>
       </div>
@@ -194,21 +194,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="tabs" role="tablist">
           <button role="tab" data-inline="minwon-demo-classify" data-open="assets/minwon/demo_classify.gif">데모: 분야 분류</button>
           <button role="tab" data-inline="minwon-demo-rag" data-open="assets/minwon/demo_rag.gif">데모: 상담 찾기·답변 초안</button>
-          <button role="tab" data-inline="minwon-chart">핵심 결과 그래프</button>
+          <button role="tab" data-inline="minwon-chart">결과 그래프</button>
         </div>
         <div class="frame">
           <div class="inline gif" id="minwon-demo-classify" hidden>
             <img src="assets/minwon/demo_classify.gif" loading="lazy" alt="민원 분류 데모: 민원 문장을 넣으면 18개 분야 중 하나와 확신도를 보여 주고, 확신이 기준보다 낮으면 담당자 확인으로 넘긴다">
-            <p class="note">민원을 넣으면 분야와 확신도를 보여 줌 · 확신이 기준(0.96)보다 낮으면 담당자에게 넘김 · 기준을 내리면 자동 처리 비율↑ 정확도↓ · CSV로 여러 건 한 번에</p>
+            <p class="note">민원을 넣으면 분야와 확신도를 보여 줌. 확신도가 기준(0.96)보다 낮으면 담당자에게 넘기고, 기준을 낮추면 자동 처리 비율은 오르지만 정확도는 내려감. CSV로 여러 건도 한 번에 처리</p>
           </div>
           <div class="inline gif" id="minwon-demo-rag" hidden>
             <img src="assets/minwon/demo_rag.gif" loading="lazy" alt="상담 찾기와 답변 초안 데모: 비슷한 과거 상담 3건을 찾고, 그걸 참고해 LLM이 답변 초안을 쓴다">
-            <p class="note">비슷한 과거 상담 3건을 찾고(8,182건 중) → 그걸 참고해 Qwen2.5-7B가 답변 초안을 씀 · 참고 상담 본문은 공개용으로 흐리게 처리</p>
+            <p class="note">8,182건 중 비슷한 과거 상담 3건을 찾고, 그걸 참고해 Qwen2.5-7B가 답변 초안을 씀. 참고 상담 본문은 공개용이라 흐리게 처리</p>
           </div>
           <div class="inline" id="minwon-chart" hidden>
             <svg viewBox="0 0 640 360" role="img" aria-label="대분류 Macro-F1. 키워드 규칙 우리 평가셋 0.446, 공식 검증셋 0.450. TF-IDF 0.648, 0.873. RoBERTa 0.684, 0.835">
               <rect width="640" height="360" fill="var(--surface)"/>
-              <text x="32" y="44" font-size="19" font-weight="700" fill="var(--ink)">같은 모델, 다른 채점: 누수가 점수를 부풀린다</text>
+              <text x="32" y="44" font-size="19" font-weight="700" fill="var(--ink)">누수 있는 채점셋에서는 같은 모델도 점수가 오른다</text>
               <text x="32" y="68" font-size="13" fill="var(--sub)">민원 대분류 18개 · Macro-F1</text>
               <g font-size="13" fill="var(--sub)"><rect x="32" y="84" width="12" height="12" rx="2" fill="var(--accent)" opacity=".75"/><text x="50" y="95">원문 단위로 나눈 평가셋 (진짜 실력)</text><rect x="300" y="84" width="12" height="12" rx="2" fill="var(--warm)" opacity=".7"/><text x="318" y="95">AI Hub 공식 검증셋 (누수 100%)</text></g>
               <g font-size="14" fill="var(--sub)"><text x="32" y="142">키워드 규칙</text><text x="32" y="212">TF-IDF + SVM</text><text x="32" y="282">RoBERTa 미세조정</text></g>
@@ -223,7 +223,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
                 <text x="457" y="278">0.684</text><text x="514" y="300">0.835 <tspan fill="var(--warm)">+15.1%p</tspan></text>
               </g>
             </svg>
-            <p class="note">문장을 외우지 않는 키워드 규칙은 두 셋 점수가 같다 → 차이는 외워서 생긴 점수 · 하위분류 70개는 TF-IDF +37.0%p · 학습 없이 물어본 LLM(Qwen2.5-7B)은 같은 표본에서 0.439</p>
+            <p class="note">문장을 외우지 않는 키워드 규칙은 두 셋 점수가 같음. 그러니 차이는 외워서 생긴 점수. 하위분류 70개는 TF-IDF 차이가 +37.0%p, 학습 없이 물어본 LLM(Qwen2.5-7B)은 같은 표본에서 0.439</p>
           </div>
         </div>
         <a class="open" target="_blank" rel="noopener">새 창에서 크게 보기 ↗</a>
@@ -235,7 +235,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="meta"><span>2026.10.29 ~ 11.09</span><span>3인 팀</span><span>보험 CX</span></div>
         <h3>약관 난이도와 보험금 분쟁 결과</h3>
         <p class="q">분쟁이 몰리는 약관 조항 중 어디부터 쉽게 고쳐 써야 할까?</p>
-        <div class="metric"><b>46%</b><span>분쟁 결정례 157건 중 '보험금 지급사유' 조항에 집중 → 이 조항부터 시험 개선 권고</span></div>
+        <div class="metric"><b>46%</b><span>분쟁 결정례 157건 중 '보험금 지급사유' 조항에 몰려 있어서, 이 조항부터 시험 삼아 고쳐 보자고 권고</span></div>
         <p class="role"><b>내 역할</b> 결정례 수집·라벨링, 규칙 vs LLM vs 사람 라벨 비교 실험</p>
         <div class="chips"><span class="chip">로지스틱 회귀</span><span class="chip">LLM 라벨링 검증</span><span class="chip">BERTopic</span><span class="chip">대시보드</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/projects/04_insurance-cx-terms-difficulty">코드·문서 (GitHub)</a></div>
@@ -254,7 +254,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="meta"><span>2026.09.30 ~ 10.24</span><span>3인 팀</span><span>2026 빅콘테스트</span></div>
         <h3>비 한 번에 놓치는 외지인 매출</h3>
         <p class="q">큰비가 오면 관광 상권 매출은 얼마나 줄고, 다시 돌아올까?</p>
-        <div class="metric"><b>−21.5%</b><span>30mm 호우일 춘천 외지인 결제. 5일 뒤에도 48.3% 미회복 → 30mm 날씨지수 보험 제안</span></div>
+        <div class="metric"><b>−21.5%</b><span>30mm 호우일 춘천 외지인 결제. 5일이 지나도 48.3%는 회복되지 않아 30mm 날씨지수 보험을 제안</span></div>
         <p class="role"><b>내 역할</b> 분석·모델링 (전처리·발표 자료는 팀 공동)</p>
         <div class="chips"><span class="chip">이벤트 스터디</span><span class="chip">카드 결제 데이터</span><span class="chip">부트스트랩</span><span class="chip">파라메트릭 보험</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/projects/05_bigcontest-climate-commerce">코드·문서 (GitHub)</a></div>
@@ -273,7 +273,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="meta"><span>2026.10.13 ~ 10.19</span><span>4인 팀</span><span>시계열</span></div>
         <h3>궁·능 관람객 예측과 인력 배치</h3>
         <p class="q">관람객을 미리 예측해서 근무 인원이 모자라거나 남는 비용을 줄일 수 있을까?</p>
-        <div class="metric"><b>−42.8%</b><span>기존 방식 대비 인력 배치 비용 19.85억 → 11.35억 (백테스트, 95% 구간 −49.2 ~ −36.0%) → 1월 첫 주 231명·일 배치 권고</span></div>
+        <div class="metric"><b>−42.8%</b><span>기존 방식 대비 인력 배치 비용 19.85억 → 11.35억 (백테스트, 95% 구간 −49.2 ~ −36.0%). 이걸 바탕으로 1월 첫 주 231명·일 배치를 권고</span></div>
         <p class="role"><b>내 역할</b> 데이터 전처리, 베이스라인·Chronos-2 백테스트 모델링</p>
         <div class="chips"><span class="chip">Chronos-2</span><span class="chip">FVA</span><span class="chip">블록 부트스트랩</span><span class="chip">비용 기반 평가</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/projects/03_timeseries-forecast-report">코드·전체 보고서 (GitHub)</a></div>
@@ -282,7 +282,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="tabs" role="tablist">
           <button role="tab" data-pages="assets/pages/ts-report" data-count="13" data-pdf="work/pdf/timeseries_report_summary.pdf">최종 보고서 (13쪽)</button>
           <button role="tab" data-pages="assets/pages/ts-slides" data-count="22" data-pdf="work/pdf/timeseries_final_presentation.pdf">발표 자료 (22쪽)</button>
-          <button role="tab" data-inline="ts-chart">핵심 결과 그래프</button>
+          <button role="tab" data-inline="ts-chart">결과 그래프</button>
         </div>
         <div class="frame">
           <div class="inline" id="ts-chart" hidden>
@@ -294,7 +294,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
               <g><rect x="170" y="104" width="380" height="26" rx="5" fill="var(--faint)" opacity=".55"/><rect x="170" y="162" width="269.7" height="26" rx="5" fill="var(--accent)" opacity=".6"/><rect x="170" y="220" width="246" height="26" rx="5" fill="var(--accent)" opacity=".8"/><rect x="170" y="278" width="217.3" height="26" rx="5" fill="var(--accent)"/></g>
               <g font-size="14" font-weight="700" fill="var(--ink)"><text x="558" y="122">19.85</text><text x="447" y="180">14.09</text><text x="424" y="238">12.85</text><text x="395" y="296">11.35 <tspan fill="var(--warm)">−42.8%</tspan></text></g>
             </svg>
-            <p class="note">예측 오차(WAPE) 41.3% → 28.3% · 명절 구간 비용 −68.9% · 2026년 1월 첫째 주 23개소 231명·일 배치 권고</p>
+            <p class="note">예측 오차(WAPE) 41.3% → 28.3%, 명절 구간 비용 68.9% 감소, 2026년 1월 첫째 주 23개소 231명·일 배치 권고</p>
           </div>
           <iframe title="궁·능 관람객 예측 결과물" loading="lazy"></iframe>
         </div>
@@ -307,7 +307,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="meta"><span>2026.09.10 ~ 09.14</span><span>4인 팀</span><span>대시보드</span></div>
         <h3>Olist 셀러 유치 전략</h3>
         <p class="q">계약이 아니라 실제 판매로 이어질 셀러를 어떻게 골라서 유치할까?</p>
-        <div class="metric"><b>+24.6%</b><span>유통×중대형 온라인 셀러 우선 유치 시, 같은 계약으로 늘어나는 활성 셀러</span></div>
+        <div class="metric"><b>+24.6%</b><span>유통×중대형 온라인 셀러를 먼저 유치하면, 같은 계약으로 늘어나는 활성 셀러</span></div>
         <p class="role"><b>내 역할</b> 단계별 산출물 수정, 분석 교차 검증, 학습 가이드 제작</p>
         <div class="chips"><span class="chip">가설 트리</span><span class="chip">AARRR</span><span class="chip">로지스틱 회귀</span><span class="chip">탄력성 분석</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/projects/02_olist-seller-acquisition-dashboard">코드 (GitHub)</a></div>
@@ -328,7 +328,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="meta"><span>2026.08.21 ~ 08.25</span><span>4인 팀</span><span>ML · 통계</span></div>
         <h3>배송 지연과 리뷰 점수</h3>
         <p class="q">배송이 늦으면 리뷰는 얼마나 떨어지고, 지연은 어디서 생길까?</p>
-        <div class="metric"><b>4.29 → 2.57</b><span>지연 주문의 평균 리뷰 점수. 지연의 81%는 운송사 구간 → 정시율·운송사 관리 권고</span></div>
+        <div class="metric"><b>4.29 → 2.57</b><span>지연 주문의 평균 리뷰 점수. 지연의 81%가 운송사 구간에서 생겨서 정시율과 운송사 관리를 권고</span></div>
         <p class="role"><b>내 역할</b> 분석 코드 작성, 배송 단계 분해 분석, 발표 자료 수정</p>
         <div class="chips"><span class="chip">Mann-Whitney U</span><span class="chip">Cliff's δ</span><span class="chip">순서형 로지스틱</span><span class="chip">카이제곱</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/projects/01_olist-delivery-review">분석 노트북 (GitHub)</a></div>
@@ -347,7 +347,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="meta"><span>2026.09.07 ~ 09.08</span><span>개인</span><span>대시보드</span></div>
         <h3>할인 정책 수익성 진단</h3>
         <p class="q">할인을 어디까지 줘도 이익이 남을까?</p>
-        <div class="metric"><b>상한 20%</b><span>21% 이상 할인부터 이익이 적자로 뒤집힘 → 상한을 두면 회수 가능 이익 최대 $135.4K</span></div>
+        <div class="metric"><b>상한 20%</b><span>21% 이상 할인부터 이익이 적자로 돌아섬. 상한을 두면 되찾을 수 있는 이익은 최대 $135.4K</span></div>
         <p class="role"><b>내 역할</b> 기획(사용자·지표·위계 설계)부터 분석·대시보드 구현까지</p>
         <div class="chips"><span class="chip">대시보드 기획</span><span class="chip">pandas</span><span class="chip">HTML/JS 차트</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C">기획안·코드 (GitHub)</a></div>
@@ -367,11 +367,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="ways">
   <div class="wrap">
     <h2>일하는 방식</h2>
-    <p class="sec-sub">프로젝트마다 반복해서 지킨 세 가지.</p>
+    <p class="sec-sub">프로젝트마다 지키려고 한 것들입니다.</p>
     <div class="ways">
-      <div class="way"><span class="n">01</span><h3>결정에서 출발합니다</h3><p>"무엇을 분석할까"보다 "누가 무엇을 결정해야 하나"를 먼저 정하고, 그 결정에 필요한 지표만 남깁니다.</p><small>예: 셀러 유치의 성공 기준을 '계약'이 아니라 '90일 안 첫 판매'로 바꿈</small></div>
-      <div class="way"><span class="n">02</span><h3>숫자와 불확실성을 함께</h3><p>효과크기·신뢰구간·민감도 분석을 같이 보고, 결과가 뚜렷하지 않으면 그렇다고 씁니다. 규칙은 데이터를 보기 전에 고정합니다.</p><small>예: 약관 난이도 효과가 불확실하다는 결론을 그대로 보고</small></div>
-      <div class="way"><span class="n">03</span><h3>읽는 사람 기준으로 전달</h3><p>결론이 먼저 보이는 화면, 용어 설명, 한계 표시까지 넣어서 처음 보는 사람도 같은 결론에 닿게 만듭니다.</p><small>예: 대시보드 3개를 '결론 → 근거 → 한계' 순서로 설계</small></div>
+      <div class="way"><span class="n">01</span><h3>누가 무엇을 정하는지부터</h3><p>분석할 거리를 찾기 전에 이 결과로 누가 무엇을 결정하는지부터 정하고, 그 결정에 필요한 지표만 남깁니다.</p><small>예: 셀러 유치의 성공 기준을 '계약'에서 '90일 안 첫 판매'로 바꿈</small></div>
+      <div class="way"><span class="n">02</span><h3>얼마나 확실한지도 같이</h3><p>효과크기, 신뢰구간, 민감도 분석을 같이 보고, 결과가 뚜렷하지 않으면 뚜렷하지 않다고 씁니다. 판단 규칙은 데이터를 보기 전에 정해 둡니다.</p><small>예: 약관 난이도 효과가 불확실하다는 결론을 그대로 보고</small></div>
+      <div class="way"><span class="n">03</span><h3>처음 보는 사람 기준으로</h3><p>결론을 화면 맨 위에 두고 용어 설명과 한계도 같이 적어서 처음 보는 사람도 같은 결론에 닿게 만듭니다.</p><small>예: 대시보드 3개를 결론, 근거, 한계 순서로 설계</small></div>
     </div>
   </div>
 </section>
@@ -399,7 +399,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div><b>아이펠 데이터 인텔리전스 1기</b><span>모두의연구소 · 2026.07 ~ 2027.01 (수료 예정)</span></div>
       <div><b>ADsP (데이터분석 준전문가)</b><span>한국데이터산업진흥원 · 2026.05</span></div>
       <div><b>명지대학교 데이터사이언스전공</b><span>융합소프트웨어학부 · 휴학 중</span></div>
-      <div><b>공부 기록</b><span><a href="https://github.com/yub-2n/ai-data-bootcamp#주차별-과제">주차별 과제 21개</a> — EDA·웹 스크래핑부터 통계·A/B 테스트·머신러닝까지</span></div>
+      <div><b>공부 기록</b><span><a href="https://github.com/yub-2n/ai-data-bootcamp#주차별-과제">주차별 과제 21개</a>: EDA, 웹 스크래핑부터 통계, A/B 테스트, 머신러닝까지</span></div>
     </div>
   </div>
 </section>
