@@ -182,8 +182,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h3>민원 분야 자동 분류와 숨은 데이터 누수</h3>
         <p class="q">시청 민원을 18개 분야로 자동 분류할 수 있을까? 그리고 공식 점수는 믿을 만할까?</p>
         <div class="metric"><b>+15~37%p</b><span>AI Hub 공식 검증셋이 부풀린 점수(같은 민원을 바꿔 쓴 문장이 학습셋에도 있음) → 원문 단위로 다시 나눠 채점: RoBERTa Macro-F1 0.684, 민원 54%를 정확도 95.6%로 자동 분류</span></div>
+        <p class="role"><b>이어서</b> 비슷한 과거 상담을 찾아(BM25+bge-m3, Hit@5 78.3%) LLM에게 보여주면 답변 초안이 실제 공무원 답변과 핵심 단어가 더 겹침(50건 중 43건) → 분류·상담 찾기·초안을 FastAPI 데모로 묶고 Docker로 실행</p>
         <p class="role"><b>내 역할</b> 개인 프로젝트 · 문제 정의, 실험 설계, 결과 검증 (코드 작성은 Claude Code 활용)</p>
-        <div class="chips"><span class="chip">klue/roberta 미세조정</span><span class="chip">데이터 누수 점검</span><span class="chip">TF-IDF·SVM</span><span class="chip">LLM 비교 (Qwen2.5)</span></div>
+        <div class="chips"><span class="chip">klue/roberta 미세조정</span><span class="chip">데이터 누수 점검</span><span class="chip">TF-IDF·SVM</span><span class="chip">LLM 비교 (Qwen2.5)</span><span class="chip">RAG</span><span class="chip">FastAPI</span><span class="chip">Docker</span></div>
         <div class="links"><a href="https://github.com/yub-2n/minwon-intent">코드·README (GitHub)</a></div>
       </div>
       <div class="viewer" data-viewer>
