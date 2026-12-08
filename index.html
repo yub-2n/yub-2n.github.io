@@ -165,7 +165,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="stats">
       <div><b>7개</b><span>프로젝트 (팀 5 · 개인 2)</span></div>
       <div><b>3개</b><span>페이지에서 바로 보는 대시보드</span></div>
-      <div><b>21개</b><span>주차별 과제 기록</span></div>
+      <div><b>53.8%</b><span>민원 자동 분류 (정확도 95.6%)</span></div>
       <div><b>ADsP</b><span>데이터분석 준전문가</span></div>
     </div>
   </div>
@@ -174,7 +174,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="projects">
   <div class="wrap">
     <h2>프로젝트</h2>
-    <p class="sec-sub">프로젝트마다 무엇이 궁금했고, 어떤 숫자가 나왔고, 그래서 무엇을 하자고 했는지 적었어요. 결과물은 이 페이지에서 바로 열어 볼 수 있어요.</p>
+    <p class="sec-sub">프로젝트마다 무엇이 궁금했고, 어떤 숫자가 나왔고, 그래서 무엇을 하자고 했는지 적었습니다. 결과물은 이 페이지에서 바로 열어 볼 수 있습니다.</p>
     <nav class="jump" aria-label="프로젝트 바로가기">
       <a href="#p-minwon">민원 분류</a><a href="#p-insurance">약관 난이도</a><a href="#p-bigcontest">빅콘테스트</a><a href="#p-timeseries">관람객 예측</a><a href="#p-seller">셀러 유치</a><a href="#p-delivery">배송 지연</a><a href="#p-discount">할인 정책</a>
     </nav>
@@ -184,7 +184,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="meta"><span>2026.12</span><span>개인 프로젝트</span><span>AI Hub 공공 민원</span></div>
         <h3>민원 분야 자동 분류와 숨은 데이터 누수</h3>
         <p class="q">시청 민원을 18개 분야로 자동 분류할 수 있을까? 그리고 공식 점수는 믿을 만할까?</p>
-        <div class="metric"><b>+15~37%p</b><span>AI Hub 공식 검증셋이 부풀린 점수(같은 민원을 바꿔 쓴 문장이 학습셋에도 있었음). 원문 단위로 다시 나눠 채점하니 RoBERTa Macro-F1 0.684, 민원 53.8%를 정확도 95.6%로 자동 분류</span></div>
+        <div class="metric"><b>+15~37%p</b><span>AI Hub 공식 검증셋이 모델·과제에 따라 부풀린 점수(대분류 TF-IDF 기준 +22.5%p). 공식 검증셋 원문이 학습셋과 100% 겹쳐 있었음. 원문 단위로 다시 나눠 채점하니 RoBERTa Macro-F1 0.684, 민원 53.8%를 정확도 95.6%로 자동 분류</span></div>
         <p class="role"><b>이어서</b> BM25+bge-m3로 비슷한 과거 상담을 찾아(Hit@5 78.3%) LLM에게 같이 보여 주니, 답변 초안이 실제 공무원 답변과 핵심 단어가 더 많이 겹침(50건 중 43건). 분류, 상담 찾기, 초안 쓰기를 FastAPI 데모 하나로 묶고 Docker로 실행</p>
         <p class="role"><b>내 역할</b> 개인 프로젝트. 문제 정의, 실험 설계, 결과 검증은 직접 하고 코드 작성은 Claude Code를 활용</p>
         <div class="chips"><span class="chip">klue/roberta 미세조정</span><span class="chip">데이터 누수 점검</span><span class="chip">TF-IDF·SVM</span><span class="chip">LLM 비교 (Qwen2.5)</span><span class="chip">RAG</span><span class="chip">FastAPI</span><span class="chip">Docker</span></div>
@@ -273,8 +273,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="meta"><span>2026.10.13 ~ 10.19</span><span>4인 팀</span><span>시계열</span></div>
         <h3>궁·능 관람객 예측과 인력 배치</h3>
         <p class="q">관람객을 미리 예측해서 근무 인원이 모자라거나 남는 비용을 줄일 수 있을까?</p>
-        <div class="metric"><b>−42.8%</b><span>기존 방식 대비 인력 배치 비용 19.85억 → 11.35억 (백테스트, 95% 구간 −49.2 ~ −36.0%). 이걸 바탕으로 1월 첫 주 231명·일 배치를 권고</span></div>
-        <p class="role"><b>내 역할</b> 데이터 전처리, 베이스라인·Chronos-2 백테스트 모델링</p>
+        <div class="metric"><b>−42.8%</b><span>기존 방식 대비 인력 배치 비용 19.85억 → 11.35억 (백테스트, 95% 구간 −49.2 ~ −36.0%). 이를 바탕으로 1월 첫 주 231명·일 배치를 권고</span></div>
+        <p class="role"><b>내 역할</b> 데이터 전처리, 베이스라인·Chronos-2 백테스트 모델링, FVA 분석, 분석 보고서 초안 (블록 부트스트랩·민감도 분석은 팀 공동)</p>
         <div class="chips"><span class="chip">Chronos-2</span><span class="chip">FVA</span><span class="chip">블록 부트스트랩</span><span class="chip">비용 기반 평가</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/projects/03_timeseries-forecast-report">코드·전체 보고서 (GitHub)</a></div>
       </div>
@@ -308,7 +308,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h3>Olist 셀러 유치 전략</h3>
         <p class="q">계약이 아니라 실제 판매로 이어질 셀러를 어떻게 골라서 유치할까?</p>
         <div class="metric"><b>+24.6%</b><span>유통×중대형 온라인 셀러를 먼저 유치하면, 같은 계약으로 늘어나는 활성 셀러</span></div>
-        <p class="role"><b>내 역할</b> 단계별 산출물 수정, 분석 교차 검증, 대시보드 수정, 학습 가이드 제작</p>
+        <p class="role"><b>내 역할</b> 분석 코드 초안 반복 작성, 단계별 산출물 수정, 분석 교차 검증, 대시보드 수정, 학습 가이드 제작</p>
         <div class="chips"><span class="chip">가설 트리</span><span class="chip">AARRR</span><span class="chip">로지스틱 회귀</span><span class="chip">탄력성 분석</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/projects/02_olist-seller-acquisition-dashboard">코드 (GitHub)</a></div>
       </div>
@@ -383,9 +383,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="skills">
       <div class="skill"><h3>분석·데이터 처리</h3><div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">Polars</span><span class="chip">SQL</span><span class="chip">웹 스크래핑</span></div></div>
       <div class="skill"><h3>통계·실험</h3><div class="chips"><span class="chip">가설검정</span><span class="chip">회귀·GLM</span><span class="chip">A/B 테스트</span><span class="chip">부트스트랩</span><span class="chip">인과 추론 기초</span><span class="chip">statsmodels</span></div></div>
-      <div class="skill"><h3>모델링</h3><div class="chips"><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">SHAP</span><span class="chip">시계열 (Chronos, Prophet)</span><span class="chip">교차검증</span><span class="chip">BERT 미세조정 (Hugging Face)</span></div></div>
-      <div class="skill"><h3>텍스트·LLM</h3><div class="chips"><span class="chip">형태소 분석</span><span class="chip">LDA</span><span class="chip">BERTopic</span><span class="chip">LLM 라벨링 검증</span><span class="chip">LLM zero/few-shot 평가</span><span class="chip">Claude Code 에이전트</span></div></div>
-      <div class="skill"><h3>전달</h3><div class="chips"><span class="chip">대시보드 (HTML/JS)</span><span class="chip">matplotlib</span><span class="chip">seaborn</span><span class="chip">Plotly</span><span class="chip">분석 보고서</span></div></div>
+      <div class="skill"><h3>모델링</h3><div class="chips"><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">SHAP</span><span class="chip">시계열 (Chronos, Prophet)</span><span class="chip">교차검증</span><span class="chip">BERT 미세조정 (Hugging Face·PyTorch)</span></div></div>
+      <div class="skill"><h3>텍스트·LLM</h3><div class="chips"><span class="chip">형태소 분석</span><span class="chip">LDA</span><span class="chip">BERTopic</span><span class="chip">LLM 라벨링 검증</span><span class="chip">LLM zero/few-shot 평가</span><span class="chip">RAG (BM25·bge-m3)</span><span class="chip">Claude Code 에이전트</span></div></div>
+      <div class="skill"><h3>전달</h3><div class="chips"><span class="chip">대시보드 (HTML/JS)</span><span class="chip">matplotlib</span><span class="chip">seaborn</span><span class="chip">Plotly</span><span class="chip">분석 보고서</span><span class="chip">FastAPI 데모</span><span class="chip">Docker</span></div></div>
       <div class="skill"><h3>지표 설계</h3><div class="chips"><span class="chip">AARRR</span><span class="chip">퍼널</span><span class="chip">리텐션·코호트</span><span class="chip">가설 트리</span></div></div>
     </div>
   </div>
@@ -398,7 +398,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="edu">
       <div><b>아이펠 데이터 인텔리전스 1기</b><span>모두의연구소 · 2026.07 ~ 2027.01 (수료 예정)</span></div>
       <div><b>ADsP (데이터분석 준전문가)</b><span>한국데이터산업진흥원 · 2026.05</span></div>
-      <div><b>명지대학교 데이터사이언스전공</b><span>융합소프트웨어학부 · 휴학 중</span></div>
+      <div><b>명지대학교 데이터사이언스전공</b><span>융합소프트웨어학부 · 2027.03 복학 예정</span></div>
       <div><b>공부 기록</b><span><a href="https://github.com/yub-2n/ai-data-bootcamp#주차별-과제">주차별 과제 21개</a>: EDA, 웹 스크래핑부터 통계, A/B 테스트, 머신러닝까지</span></div>
     </div>
   </div>
