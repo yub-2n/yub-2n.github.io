@@ -106,6 +106,24 @@ nav.jump{display:flex;gap:8px;flex-wrap:wrap;margin:-12px -6px 20px;padding:10px
 .frame .inline.gif{background:var(--chip);padding:14px 14px 0;gap:4px}
 .frame .inline.gif img{width:100%;height:auto;display:block;border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .frame .inline.gif .note{padding:8px 4px 14px}
+.frame .inline.try{justify-content:flex-start;padding:16px 18px 0;gap:14px}
+.try-list{display:flex;flex-wrap:wrap;gap:6px}
+.try-list button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--sub);padding:6px 11px;border-radius:999px;cursor:pointer}
+.try-list button:hover{border-color:var(--sub);color:var(--ink)}
+.try-list button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.try-out{border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.try-text{margin:0;font-size:15px;line-height:1.7}
+.try-text mark{background:none;color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.try-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.try-head b{font-size:22px;letter-spacing:-.02em}
+.try-head .conf{font-size:14px;color:var(--sub)}
+.try-badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.try-badge.hand{background:color-mix(in srgb,var(--warm) 15%,transparent);color:var(--warm)}
+.try-bars{display:grid;grid-template-columns:7.5em 1fr 3.2em;gap:6px 10px;align-items:center;font-size:13px;color:var(--sub)}
+.try-bars span:last-child,.try-bars .p{text-align:right;font-variant-numeric:tabular-nums}
+.try-bars i{display:block;height:8px;border-radius:4px;background:var(--accent);opacity:.75}
+.try-bars .track{background:var(--chip);border-radius:4px}
+.try-why{margin:0;font-size:13px;color:var(--faint)}
 .frame .pages{height:100%;overflow:auto;background:var(--chip);padding:14px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
 .frame .pages figure{margin:0}
 .frame .pages img{width:100%;height:auto;display:block;border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -193,6 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="viewer" data-viewer>
         <div class="tabs" role="tablist">
           <button role="tab" data-inline="minwon-demo-classify" data-open="assets/minwon/demo_classify.gif">데모: 분야 분류</button>
+          <button role="tab" data-inline="minwon-try">예시 눌러 보기</button>
           <button role="tab" data-inline="minwon-demo-rag" data-open="assets/minwon/demo_rag.gif">데모: 상담 찾기·답변 초안</button>
           <button role="tab" data-inline="minwon-chart">결과 그래프</button>
         </div>
@@ -200,6 +219,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <div class="inline gif" id="minwon-demo-classify" hidden>
             <img src="assets/minwon/demo_classify.gif" loading="lazy" alt="민원 분류 데모: 민원 문장을 넣으면 18개 분야 중 하나와 확신도를 보여 주고, 확신이 기준보다 낮으면 담당자 확인으로 넘긴다">
             <p class="note">민원을 넣으면 분야와 확신도를 보여 줌. 확신도가 기준(0.96)보다 낮으면 담당자에게 넘기고, 기준을 낮추면 자동 처리 비율은 오르지만 정확도는 내려감. CSV로 여러 건도 한 번에 처리</p>
+          </div>
+          <div class="inline try" id="minwon-try" hidden>
+            <div class="try-list" role="group" aria-label="예시 민원"></div>
+            <div class="try-out" aria-live="polite"></div>
+            <p class="note">직접 지어낸 민원 12개를 데모 모델로 미리 분류한 결과입니다. 결과를 보고 고르지 않고 전부 실었습니다. 확신이 96% 이상이면 자동 처리하고, 그보다 낮으면 담당자에게 넘깁니다.</p>
           </div>
           <div class="inline gif" id="minwon-demo-rag" hidden>
             <img src="assets/minwon/demo_rag.gif" loading="lazy" alt="상담 찾기와 답변 초안 데모: 비슷한 과거 상담 3건을 찾고, 그걸 참고해 LLM이 답변 초안을 쓴다">
@@ -424,6 +448,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     try{ localStorage.setItem('theme',next); }catch(e){}
     label();
   });
+})();
+
+(function(){
+  var box=document.getElementById('minwon-try'); if(!box) return;
+  var EX=[{"name":"불법주차 단속","text":"아파트 앞 도로에 불법주차 차량이 매일 서 있어요. 단속해 주세요.","label":"자동차","conf":0.9902,"top":[["자동차",0.9902],["교통",0.0086],["안전건설",0.0004]],"ev":[["아파트",0.0],["앞",0.0],["도로에",-0.0],["불법주차",0.03],["차량이",-0.0],["매일",-0.0],["서",-0.0],["있어요.",0.0],["단속해",0.01],["주세요.",0.01]]},{"name":"재산세 문의","text":"재산세 고지서 금액이 작년보다 많이 나왔는데 이유가 궁금합니다.","label":"세무","conf":0.9953,"top":[["세무",0.9953],["자동차",0.0009],["토지",0.0008]],"ev":[["재산세",0.06],["고지서",0.0],["금액이",-0.0],["작년보다",-0.0],["많이",-0.0],["나왔는데",0.0],["이유가",-0.0],["궁금합니다.",0.0]]},{"name":"공원 가로등","text":"집 앞 공원 산책로 가로등이 꺼져 있고 보도블록도 깨졌어요.","label":"안전건설","conf":0.4952,"top":[["안전건설",0.4952],["산림",0.3668],["문화_체육_관광",0.0912]],"ev":[["집",-0.23],["앞",-0.34],["공원",-0.67],["산책로",-0.03],["가로등이",0.43],["꺼져",0.53],["있고",0.23],["보도블록도",0.51],["깨졌어요.",0.05]]},{"name":"버스 배차","text":"출근 시간에 시내버스 배차 간격이 너무 길어서 지각할 때가 많아요.","label":"교통","conf":0.9909,"top":[["교통",0.9909],["안전건설",0.0034],["공통",0.0028]],"ev":[["출근",-0.0],["시간에",0.0],["시내버스",0.0],["배차",-0.0],["간격이",-0.0],["너무",-0.0],["길어서",-0.0],["지각할",0.0],["때가",-0.0],["많아요.",0.0]]},{"name":"음식점 위생","text":"동네 식당 주방이 너무 지저분하고 음식에서 이물질이 나왔어요.","label":"위생","conf":0.8458,"top":[["위생",0.8458],["환경미화",0.1242],["상하수도",0.0067]],"ev":[["동네",0.01],["식당",0.3],["주방이",-0.12],["너무",-0.06],["지저분하고",-0.13],["음식에서",0.25],["이물질이",-0.01],["나왔어요.",0.05]]},{"name":"쓰레기 수거","text":"골목에 내놓은 음식물 쓰레기를 사흘째 안 가져가서 냄새가 심해요.","label":"환경미화","conf":0.9903,"top":[["환경미화",0.9903],["공통",0.0021],["위생",0.0013]],"ev":[["골목에",-0.0],["내놓은",-0.0],["음식물",0.0],["쓰레기를",0.26],["사흘째",0.01],["안",-0.0],["가져가서",0.0],["냄새가",0.0],["심해요.",0.0]]},{"name":"수돗물 녹물","text":"아침에 수돗물을 틀면 누런 녹물이 한참 나옵니다. 점검해 주세요.","label":"상하수도","conf":0.9899,"top":[["상하수도",0.9899],["환경미화",0.0046],["건축허가",0.0013]],"ev":[["아침에",-0.0],["수돗물을",0.02],["틀면",-0.0],["누런",0.0],["녹물이",0.0],["한참",0.0],["나옵니다.",0.0],["점검해",0.0],["주세요.",-0.0]]},{"name":"예방접종","text":"아이 독감 예방접종을 보건소에서 무료로 맞을 수 있는지 알고 싶어요.","label":"보건소","conf":0.981,"top":[["보건소",0.981],["자동차",0.0079],["농업_축산",0.0023]],"ev":[["아이",-0.0],["독감",-0.01],["예방접종을",0.0],["보건소에서",0.0],["무료로",0.0],["맞을",-0.0],["수",0.0],["있는지",0.0],["알고",0.0],["싶어요.",0.0]]},{"name":"기초연금","text":"어머니가 기초연금을 신청하려면 어떤 서류가 필요한가요?","label":"복지","conf":0.9846,"top":[["복지",0.9846],["경제",0.0079],["공통",0.0019]],"ev":[["어머니가",0.05],["기초연금을",0.63],["신청하려면",0.01],["어떤",0.0],["서류가",-0.0],["필요한가요?",0.0]]},{"name":"산불 위험","text":"뒷산 등산로 입구에서 담배 피우는 사람이 많아 산불이 날까 걱정돼요.","label":"산림","conf":0.6117,"top":[["산림",0.6117],["보건소",0.2718],["환경미화",0.0391]],"ev":[["뒷산",0.33],["등산로",-0.36],["입구에서",-0.3],["담배",-0.45],["피우는",0.46],["사람이",-0.35],["많아",-0.14],["산불이",4.26],["날까",-0.43],["걱정돼요.",-0.07]]},{"name":"건축 소음","text":"옆 건물 공사 허가가 났다는데 주말에도 새벽부터 공사를 해요.","label":"건축허가","conf":0.8841,"top":[["건축허가",0.8841],["환경미화",0.0552],["공통",0.0507]],"ev":[["옆",-0.06],["건물",0.54],["공사",0.01],["허가가",0.91],["났다는데",0.07],["주말에도",-0.05],["새벽부터",-0.05],["공사를",-0.02],["해요.",-0.02]]},{"name":"자동차 검사","text":"자동차 정기검사 기간을 놓쳤는데 과태료가 얼마나 나오나요?","label":"자동차","conf":0.9808,"top":[["자동차",0.9808],["교통",0.0081],["세무",0.0033]],"ev":[["자동차",0.02],["정기검사",0.1],["기간을",-0.0],["놓쳤는데",0.02],["과태료가",-0.0],["얼마나",-0.0],["나오나요?",0.02]]}], TH=0.96;
+  var list=box.querySelector('.try-list'), out=box.querySelector('.try-out');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function nice(l){return l.replace(/_/g,'·');}
+  function show(i){
+    var x=EX[i], auto=x.conf>=TH;
+    [].forEach.call(list.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false');});
+    var mx=Math.max.apply(null,[0].concat(x.ev.map(function(e){return e[1];}))), cut=Math.max(0.01,mx*0.3), n=0;
+    var text=x.ev.map(function(e){if(e[1]>=cut){n++;return '<mark>'+esc(e[0])+'</mark>';}return esc(e[0]);}).join(' ');
+    var bars=x.top.map(function(t){return '<span>'+esc(nice(t[0]))+'</span><span class="track"><i style="width:'+Math.max(1,t[1]*100).toFixed(1)+'%"></i></span><span class="p">'+(t[1]*100).toFixed(t[1]<0.01?1:0)+'%</span>';}).join('');
+    out.innerHTML='<p class="try-text">'+text+'</p>'+
+      '<div class="try-head"><b>'+esc(nice(x.label))+'</b><span class="conf">확신 '+(x.conf*100).toFixed(1)+'%</span><span class="try-badge'+(auto?'':' hand')+'">'+(auto?'자동 처리':'담당자 확인')+'</span></div>'+
+      '<div class="try-bars">'+bars+'</div>'+
+      '<p class="try-why">'+(n?'밑줄 친 단어를 지우면 이 분야일 확률이 떨어집니다.':'어느 한 단어보다 문장 전체를 보고 판단했습니다. 단어 하나를 지워도 결과가 거의 같습니다.')+'</p>';
+  }
+  EX.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.name;b.onclick=function(){show(i);};list.appendChild(b);});
+  show(0);
 })();
 
 (function(){
