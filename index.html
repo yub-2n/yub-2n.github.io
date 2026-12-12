@@ -217,13 +217,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </div>
         <div class="frame">
           <div class="inline gif" id="minwon-demo-classify" hidden>
-            <img src="assets/minwon/demo_classify.gif" loading="lazy" alt="민원 분류 데모: 민원 문장을 넣으면 18개 분야 중 하나와 확신도를 보여 주고, 확신이 기준보다 낮으면 담당자 확인으로 넘긴다">
-            <p class="note">민원을 넣으면 분야와 확신도를 보여 줌. 확신도가 기준(0.96)보다 낮으면 담당자에게 넘기고, 기준을 낮추면 자동 처리 비율은 오르지만 정확도는 내려감. CSV로 여러 건도 한 번에 처리</p>
+            <img src="assets/minwon/demo_classify.gif" loading="lazy" alt="민원 분류 데모: 민원 문장을 넣으면 18개 분야 중 하나와 확신도를 보여 주고, 확신도가 기준보다 낮으면 담당자 검토로 넘긴다">
+            <p class="note">민원을 넣으면 분야와 확신도를 보여 줌. 확신도가 기준(0.96)보다 낮으면 담당자 검토로 넘기고, 기준을 낮추면 자동 배정 비율은 오르지만 정확도는 내려감. CSV로 여러 건도 한 번에 처리</p>
           </div>
           <div class="inline try" id="minwon-try" hidden>
             <div class="try-list" role="group" aria-label="예시 민원"></div>
             <div class="try-out" aria-live="polite"></div>
-            <p class="note">직접 지어낸 민원 12개를 데모 모델로 미리 분류한 결과입니다. 결과를 보고 고르지 않고 전부 실었습니다. 확신이 96% 이상이면 자동 처리하고, 그보다 낮으면 담당자에게 넘깁니다.</p>
+            <p class="note">직접 지어낸 민원 12개를 데모 모델로 미리 분류한 결과입니다. 결과를 보고 고르지 않고 전부 실었습니다. 확신도가 96% 이상이면 자동 배정하고, 그보다 낮으면 담당자 검토로 넘깁니다.</p>
           </div>
           <div class="inline gif" id="minwon-demo-rag" hidden>
             <img src="assets/minwon/demo_rag.gif" loading="lazy" alt="상담 찾기와 답변 초안 데모: 비슷한 과거 상담 3건을 찾고, 그걸 참고해 LLM이 답변 초안을 쓴다">
@@ -463,7 +463,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     var text=x.ev.map(function(e){if(e[1]>=cut){n++;return '<mark>'+esc(e[0])+'</mark>';}return esc(e[0]);}).join(' ');
     var bars=x.top.map(function(t){return '<span>'+esc(nice(t[0]))+'</span><span class="track"><i style="width:'+Math.max(1,t[1]*100).toFixed(1)+'%"></i></span><span class="p">'+(t[1]*100).toFixed(t[1]<0.01?1:0)+'%</span>';}).join('');
     out.innerHTML='<p class="try-text">'+text+'</p>'+
-      '<div class="try-head"><b>'+esc(nice(x.label))+'</b><span class="conf">확신 '+(x.conf*100).toFixed(1)+'%</span><span class="try-badge'+(auto?'':' hand')+'">'+(auto?'자동 처리':'담당자 확인')+'</span></div>'+
+      '<div class="try-head"><b>'+esc(nice(x.label))+'</b><span class="conf">확신도 '+(x.conf*100).toFixed(1)+'%</span><span class="try-badge'+(auto?'':' hand')+'">'+(auto?'자동 배정':'담당자 검토')+'</span></div>'+
       '<div class="try-bars">'+bars+'</div>'+
       '<p class="try-why">'+(n?'밑줄 친 단어를 지우면 이 분야일 확률이 떨어집니다.':'어느 한 단어보다 문장 전체를 보고 판단했습니다. 단어 하나를 지워도 결과가 거의 같습니다.')+'</p>';
   }
