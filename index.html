@@ -203,7 +203,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h3>민원 분야 자동 분류와 숨은 데이터 누수</h3>
         <p class="q">시청 민원을 18개 분야로 자동 분류할 수 있을까? 그리고 공식 점수는 믿을 만할까?</p>
         <div class="metric"><b>+15~37%p</b><span>AI Hub 공식 검증셋이 모델·과제에 따라 부풀린 점수(대분류 TF-IDF 기준 +22.5%p). 공식 검증셋 원문이 학습셋과 100% 겹쳐 있었음. 원문 단위로 다시 나눠 채점하니 RoBERTa Macro-F1 0.684, 민원 53.8%를 정확도 95.6%로 자동 분류</span></div>
-        <p class="role"><b>이어서</b> BM25+bge-m3로 비슷한 과거 상담을 찾아(Hit@5 78.3%) LLM에게 같이 보여 주니, 답변 초안이 실제 공무원 답변과 핵심 단어가 더 많이 겹침(50건 중 43건). 분류, 상담 찾기, 초안 쓰기를 FastAPI 데모 하나로 묶고 Docker로 실행</p>
+        <p class="role"><b>이어서</b> BM25+bge-m3로 비슷한 과거 상담을 찾아(Hit@5 78.2%) LLM에게 같이 보여 주니, 답변 초안이 실제 공무원 답변과 핵심 단어가 더 많이 겹침(50건 중 43건). 분류, 상담 찾기, 초안 쓰기를 FastAPI 데모 하나로 묶고 Docker로 실행</p>
         <p class="role"><b>내 역할</b> 개인 프로젝트. 문제 정의, 실험 설계, 결과 검증은 직접 하고 코드 작성은 Claude Code를 활용</p>
         <div class="chips"><span class="chip">klue/roberta 미세조정</span><span class="chip">데이터 누수 점검</span><span class="chip">TF-IDF·SVM</span><span class="chip">LLM 비교 (Qwen2.5)</span><span class="chip">RAG</span><span class="chip">FastAPI</span><span class="chip">Docker</span></div>
         <div class="links"><a href="https://github.com/yub-2n/minwon-intent">코드·README (GitHub)</a></div>
@@ -260,7 +260,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h3>약관 난이도와 보험금 분쟁 결과</h3>
         <p class="q">분쟁이 몰리는 약관 조항 중 어디부터 쉽게 고쳐 써야 할까?</p>
         <div class="metric"><b>46%</b><span>분쟁 결정례 157건 중 '보험금 지급사유' 조항에 몰려 있어서, 이 조항부터 시험 삼아 고쳐 보자고 권고</span></div>
-        <p class="role"><b>내 역할</b> 결정례 수집·라벨링, 규칙 vs LLM vs 사람 라벨 비교 실험, 대시보드 수정</p>
+        <p class="role"><b>내 역할</b> 결정례 수집·라벨링, 규칙 vs LLM vs 사람 라벨 비교 실험, 대시보드 화면 구성·드릴다운 수정 (팀 공동)</p>
         <div class="chips"><span class="chip">로지스틱 회귀</span><span class="chip">LLM 라벨링 검증</span><span class="chip">BERTopic</span><span class="chip">대시보드</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/projects/04_insurance-cx-terms-difficulty">코드·문서 (GitHub)</a></div>
       </div>
@@ -279,7 +279,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h3>비 한 번에 놓치는 외지인 매출</h3>
         <p class="q">큰비가 오면 관광 상권 매출은 얼마나 줄고, 다시 돌아올까?</p>
         <div class="metric"><b>−21.5%</b><span>30mm 호우일 춘천 외지인 결제. 5일 뒤에도 하루치의 48.3%가 회복되지 않아 30mm 날씨지수 보험을 제안</span></div>
-        <p class="role"><b>내 역할</b> 분석·모델링 (전처리·발표 자료는 팀 공동)</p>
+        <p class="role"><b>내 역할</b> 호우 전후 매출 분석(이벤트 스터디), 날씨지수 보험 설계, 팀 코드 재실행·핵심 숫자 재계산 (전처리·발표 자료는 팀 공동)</p>
         <div class="chips"><span class="chip">이벤트 스터디</span><span class="chip">카드 결제 데이터</span><span class="chip">부트스트랩</span><span class="chip">파라메트릭 보험</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/projects/05_bigcontest-climate-commerce">코드·문서 (GitHub)</a></div>
       </div>
@@ -298,7 +298,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h3>궁·능 관람객 예측과 인력 배치</h3>
         <p class="q">관람객을 미리 예측해서 근무 인원이 모자라거나 남는 비용을 줄일 수 있을까?</p>
         <div class="metric"><b>−42.8%</b><span>직전 7일 평균 방식 대비 인력 배치 비용 19.85억 → 11.35억 (백테스트, 95% 구간 −49.2 ~ −36.0%). 실제 인건비가 아니라 부족 1명 60만 원·초과 1명 15만 원으로 가정해 계산한 비용. 이를 바탕으로 1월 첫 주 231명·일 배치를 권고</span></div>
-        <p class="role"><b>내 역할</b> 데이터 전처리, 베이스라인·Chronos-2 백테스트 모델링, FVA 분석, 분석 보고서 초안 (블록 부트스트랩·민감도 분석은 팀 공동)</p>
+        <p class="role"><b>내 역할</b> 데이터 전처리, 베이스라인·Chronos-2 백테스트 모델링, FVA 분석 (팀원 1명과 함께), 분석 보고서 초안 (블록 부트스트랩·민감도 분석은 팀 공동)</p>
         <div class="chips"><span class="chip">Chronos-2</span><span class="chip">FVA</span><span class="chip">블록 부트스트랩</span><span class="chip">비용 기반 평가</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/projects/03_timeseries-forecast-report">코드·전체 보고서 (GitHub)</a></div>
       </div>
@@ -352,7 +352,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="meta"><span>2026.08.21 ~ 08.25</span><span>4인 팀</span><span>ML · 통계</span></div>
         <h3>배송 지연과 리뷰 점수</h3>
         <p class="q">배송이 늦으면 리뷰는 얼마나 떨어지고, 지연은 어디서 생길까?</p>
-        <div class="metric"><b>4.29 → 2.57</b><span>지연 주문의 평균 리뷰 점수. 지연의 81%가 운송사 구간에서 생겨서 정시율과 운송사 관리를 권고</span></div>
+        <div class="metric"><b>4.29 → 2.57</b><span>지연 주문의 평균 리뷰 점수. 지연 주문은 배송에 걸린 시간의 81%가 운송사 구간이라 정시율과 운송사 관리를 권고</span></div>
         <p class="role"><b>내 역할</b> 분석 코드 작성, 배송 단계 분해 분석, 발표 자료 수정</p>
         <div class="chips"><span class="chip">Mann-Whitney U</span><span class="chip">Cliff's δ</span><span class="chip">순서형 로지스틱</span><span class="chip">카이제곱</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/projects/01_olist-delivery-review">분석 노트북 (GitHub)</a></div>
@@ -371,7 +371,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="meta"><span>2026.09.07 ~ 09.08</span><span>개인</span><span>대시보드</span></div>
         <h3>할인 정책 수익성 진단</h3>
         <p class="q">할인을 어디까지 줘도 이익이 남을까?</p>
-        <div class="metric"><b>상한 20%</b><span>21% 이상 할인부터 이익이 적자로 돌아섬. 상한을 두면 되찾을 수 있는 이익은 최대 $135.4K</span></div>
+        <div class="metric"><b>상한 20%</b><span>21% 이상 할인부터 이익이 적자로 돌아섬. 20% 초과 할인 구간의 손실 합계는 $135.4K</span></div>
         <p class="role"><b>내 역할</b> 기획(사용자·지표·위계 설계)부터 분석·대시보드 구현까지</p>
         <div class="chips"><span class="chip">대시보드 기획</span><span class="chip">pandas</span><span class="chip">HTML/JS 차트</span></div>
         <div class="links"><a href="https://github.com/yub-2n/ai-data-bootcamp/tree/main/%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C">기획안·코드 (GitHub)</a></div>
@@ -394,7 +394,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="sec-sub">프로젝트마다 지키려고 한 것들입니다.</p>
     <div class="ways">
       <div class="way"><span class="n">01</span><h3>누가 무엇을 정하는지부터</h3><p>분석할 거리를 찾기 전에 이 결과로 누가 무엇을 결정하는지부터 정하고, 그 결정에 필요한 지표만 남깁니다.</p><small>예: 셀러 유치의 성공 기준을 '계약'에서 '90일 안 첫 판매'로 바꿈</small></div>
-      <div class="way"><span class="n">02</span><h3>얼마나 확실한지도 같이</h3><p>효과크기, 신뢰구간, 민감도 분석을 같이 보고, 결과가 뚜렷하지 않으면 뚜렷하지 않다고 씁니다. 판단 규칙은 데이터를 보기 전에 정해 둡니다.</p><small>예: 약관 난이도 효과가 불확실하다는 결론을 그대로 보고</small></div>
+      <div class="way"><span class="n">02</span><h3>얼마나 확실한지도 같이</h3><p>효과크기, 신뢰구간, 민감도 분석을 같이 보고, 결과가 뚜렷하지 않으면 뚜렷하지 않다고 씁니다. 판단 규칙은 결과를 보기 전에 정해 둡니다.</p><small>예: 약관 난이도 효과가 불확실하다는 결론을 그대로 보고</small></div>
       <div class="way"><span class="n">03</span><h3>처음 보는 사람 기준으로</h3><p>결론을 화면 맨 위에 두고 용어 설명과 한계도 같이 적어서 처음 보는 사람도 같은 결론에 닿게 만듭니다.</p><small>예: 대시보드 3개를 결론, 근거, 한계 순서로 설계</small></div>
     </div>
   </div>
